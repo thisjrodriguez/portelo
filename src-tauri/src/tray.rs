@@ -223,6 +223,11 @@ pub fn set_unread<R: Runtime>(app: &AppHandle<R>, count: u32) {
     }
     if let Some(window) = app.get_window(MAIN_WINDOW) {
         let _ = window.set_title(&window_title(count));
+        #[cfg(target_os = "windows")]
+        {
+            let language = app.state::<ConfigStore>().snapshot().language();
+            crate::badge::apply(&window, count, &tooltip(count, language));
+        }
     }
     refresh(app);
 }

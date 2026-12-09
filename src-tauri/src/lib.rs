@@ -1,4 +1,6 @@
 mod autostart;
+#[cfg(target_os = "windows")]
+mod badge;
 mod backup;
 mod certificates;
 #[cfg(test)]
