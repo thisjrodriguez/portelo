@@ -36,7 +36,8 @@ impl Language {
         {
             // Windows sets no LANG-style variables, so ask the system locale.
             let mut name = [0u16; 85];
-            let length = unsafe { windows::Win32::Globalization::GetUserDefaultLocaleName(&mut name) };
+            let length =
+                unsafe { windows::Win32::Globalization::GetUserDefaultLocaleName(&mut name) };
             if length > 0 {
                 let name = String::from_utf16_lossy(&name[..length as usize]);
                 if let Some(language) = Self::from_locale(&name) {

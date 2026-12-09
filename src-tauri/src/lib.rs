@@ -1,7 +1,7 @@
 mod autostart;
+mod backup;
 #[cfg(target_os = "windows")]
 mod badge;
-mod backup;
 mod certificates;
 #[cfg(test)]
 mod command_tests;
