@@ -100,7 +100,7 @@ async function submit() {
       <div>
         <span class="mb-1.5 block text-sm font-medium text-navy-800">{{ t("Logo") }} <span class="font-normal text-mist-400">{{ t("(opcional)") }}</span></span>
         <div
-          class="flex items-center gap-4 rounded-xl border border-dashed p-3 transition"
+          class="flex items-center gap-4 rounded-xl border border-dashed p-3 transition-colors"
           :class="dragOver ? 'border-sea bg-sea-foam/60' : 'border-mist-200'"
           @dragover.prevent="dragOver = true"
           @dragleave="dragOver = false"
@@ -146,7 +146,7 @@ async function submit() {
         <span v-else />
         <div class="flex gap-2">
           <button type="button" class="rounded-xl px-4 py-2 text-sm text-navy-700 hover:bg-mist-100" @click="emit('close')">{{ t("Cancelar") }}</button>
-          <button type="submit" class="primary rounded-[10px] bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper disabled:opacity-60" :disabled="busy">
+          <button type="submit" class="primary rounded-lg bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper disabled:opacity-60" :disabled="busy">
             {{ editing || createdId ? t("Guardar") : t("Crear espacio") }}
           </button>
         </div>

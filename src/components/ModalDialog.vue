@@ -32,11 +32,11 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       :aria-label="title"
-      class="w-full surface rounded-2xl bg-surface shadow-2xl ring-1 ring-navy-900/10"
+      class="w-full surface rounded-2xl bg-surface shadow-xl ring-1 ring-navy-900/10"
       :class="{ md: 'max-w-md', lg: 'max-w-lg', xl: 'max-w-2xl' }[size ?? 'md']"
     >
       <header class="flex items-center justify-between px-6 pt-5">
-        <h2 class="text-lg font-bold tracking-tight text-navy-900">{{ title }}</h2>
+        <h2 class="text-lg font-semibold tracking-tight text-navy-900">{{ title }}</h2>
         <button class="rounded-lg p-1 text-mist-400 hover:bg-mist-100 hover:text-navy-900" :aria-label="t('Cerrar')" @click="emit('close')">
           <AppIcon name="close" />
         </button>

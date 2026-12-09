@@ -60,11 +60,11 @@ onBeforeUnmount(() => {
       <div class="mx-auto mb-5 flex justify-center">
         <BrandMark :size="56" />
       </div>
-      <h2 class="text-2xl font-extrabold tracking-tight text-navy-900">{{ t("Este espacio está vacío") }}</h2>
+      <h2 class="text-2xl font-semibold tracking-tight text-navy-900">{{ t("Este espacio está vacío") }}</h2>
       <p class="mt-2 text-sm leading-relaxed text-slate">
         {{ t("Añade la dirección de un servicio web —Slack, Telegram, Grafana o un panel interno— para tenerlo a mano en esta ventana.") }}
       </p>
-      <button class="mt-5 rounded-[10px] bg-sea-deep px-4 py-2.5 text-sm font-semibold text-white hover:bg-sea-deeper" @click="emit('add')">
+      <button class="mt-5 rounded-lg bg-sea-deep px-4 py-2.5 text-sm font-semibold text-white hover:bg-sea-deeper" @click="emit('add')">
         {{ t("Añadir servicio") }}
       </button>
     </div>
@@ -75,9 +75,9 @@ onBeforeUnmount(() => {
 
     <div v-else-if="service.disabled" class="max-w-sm text-center">
       <ServiceAvatar :id="service.id" :name="service.name" :catalog-id="service.catalogId" size="lg" class="mx-auto opacity-60" />
-      <h2 class="mt-4 text-lg font-bold text-navy-900">{{ t("{name} está desactivado", { name: service.name }) }}</h2>
+      <h2 class="mt-4 text-lg font-semibold text-navy-900">{{ t("{name} está desactivado", { name: service.name }) }}</h2>
       <p class="mt-1 text-sm text-slate">{{ t("No se carga ni avisa de nada. Su sesión se conserva.") }}</p>
-      <button class="mt-4 rounded-[10px] bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper" @click="store.setDisabled(service.id, false)">
+      <button class="mt-4 rounded-lg bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper" @click="store.setDisabled(service.id, false)">
         {{ t("Activar") }}
       </button>
     </div>
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
       <div class="flex items-start gap-3">
         <span class="mt-0.5 text-clay"><AppIcon name="alert" :size="22" /></span>
         <div class="min-w-0">
-          <h2 class="text-lg font-bold text-navy-900">{{ loadFailureTitle(failure.code) }}</h2>
+          <h2 class="text-lg font-semibold text-navy-900">{{ loadFailureTitle(failure.code) }}</h2>
           <p class="mt-1 text-sm leading-relaxed text-slate">{{ loadFailureHint(failure.code, !!certificate) }}</p>
           <div v-if="certificate" class="mt-3 space-y-2 text-sm" data-certificate>
             <p v-if="certificate.changed" class="rounded-lg bg-clay/10 px-3 py-2 leading-relaxed text-clay" role="alert">
@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
         <button class="rounded-xl px-4 py-2 text-sm text-slate hover:bg-mist-100" @click="store.openInBrowser(service.id)">
           {{ t("Abrir en el navegador") }}
         </button>
-        <button class="rounded-[10px] bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper" @click="store.retry(service.id)">
+        <button class="rounded-lg bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper" @click="store.retry(service.id)">
           {{ t("Reintentar") }}
         </button>
       </div>
@@ -144,9 +144,9 @@ onBeforeUnmount(() => {
 
     <div v-else-if="!status && store.state.opening !== service.id" class="max-w-sm text-center">
       <ServiceAvatar :id="service.id" :name="service.name" :catalog-id="service.catalogId" size="lg" class="mx-auto" />
-      <h2 class="mt-4 text-lg font-bold text-navy-900">{{ service.name }}</h2>
+      <h2 class="mt-4 text-lg font-semibold text-navy-900">{{ service.name }}</h2>
       <p class="mt-1 text-sm text-slate">{{ t("La vista está descargada. La sesión se conserva.") }}</p>
-      <button class="mt-4 rounded-[10px] bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper" @click="store.selectService(service.id)">
+      <button class="mt-4 rounded-lg bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper" @click="store.selectService(service.id)">
         {{ t("Abrir") }}
       </button>
     </div>

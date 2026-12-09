@@ -69,7 +69,7 @@ async function open(index = selected.value) {
             {{ entry.workspace?.name }}{{ entry.service.disabled ? ` · ${t("desactivado")}` : "" }}
           </span>
         </span>
-        <span v-if="store.unreadOf(entry.service.id)" class="rounded-full bg-sea px-1.5 py-0.5 text-[10px] font-bold text-navy-950">
+        <span v-if="store.unreadOf(entry.service.id)" class="rounded-full bg-sea px-1.5 py-0.5 text-[10px] font-semibold text-navy-950">
           {{ store.unreadOf(entry.service.id) }}
         </span>
       </li>

@@ -21,7 +21,7 @@ const initials = computed(() => {
   >
     <img :src="logo" alt="" class="size-full object-contain" draggable="false" />
   </span>
-  <span v-else class="flex size-11 shrink-0 items-center justify-center rounded-xl font-display text-[15px] font-bold">
+  <span v-else class="flex size-11 shrink-0 items-center justify-center rounded-xl font-display text-[15px] font-semibold">
     {{ initials }}
   </span>
 </template>

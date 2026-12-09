@@ -134,8 +134,8 @@ onBeforeUnmount(() => {
           alt=""
           class="size-6 shrink-0 rounded-md bg-white object-contain p-0.5"
         />
-        <span class="truncate font-display text-base font-bold text-white">{{ store.selectedWorkspace.value?.name }}</span>
-        <AppIcon name="edit" :size="14" class="shrink-0 text-navy-300 opacity-0 transition group-hover:opacity-100" />
+        <span class="truncate font-display text-base font-semibold text-white">{{ store.selectedWorkspace.value?.name }}</span>
+        <AppIcon name="edit" :size="14" class="shrink-0 text-navy-300 opacity-0 transition-opacity group-hover:opacity-100" />
       </button>
       <button
         class="shrink-0 rounded-lg p-1.5 text-navy-300 hover:bg-navy-700 hover:text-white"
@@ -162,7 +162,7 @@ onBeforeUnmount(() => {
         @contextmenu.prevent="toggleMenu(service.id, $event)"
       >
         <div
-          class="group flex items-center rounded-xl py-2 transition"
+          class="group flex items-center rounded-xl py-2 transition-colors"
           :class="[
             collapsed ? 'justify-center px-0' : 'gap-3 px-2',
             service.id === store.activeServiceId.value ? 'bg-navy-700 text-white shadow-[inset_3px_0_0_var(--color-sea)]' : 'hover:bg-navy-700/50',
@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
                 :class="{
                   'bg-sea': statusOf(service.id) === 'loaded',
                   'animate-pulse bg-navy-300': statusOf(service.id) === 'loading',
-                  'bg-[#e0664d]': statusOf(service.id) === 'failed',
+                  'bg-clay-300': statusOf(service.id) === 'failed',
                 }"
                 :title="
                   statusOf(service.id) === 'failed'
@@ -198,7 +198,7 @@ onBeforeUnmount(() => {
               />
               <span
                 v-if="collapsed && unreadCount(service.id)"
-                class="absolute -right-1.5 -top-1.5 min-w-4 rounded-full bg-sea px-1 text-center text-[9px] font-bold leading-4 text-navy-950 ring-2 ring-navy-800"
+                class="absolute -right-1.5 -top-1.5 min-w-4 rounded-full bg-sea px-1 text-center text-[10px] font-semibold leading-4 text-navy-950 ring-2 ring-navy-800"
               >
                 {{ unreadCount(service.id) }}
               </span>
@@ -228,7 +228,7 @@ onBeforeUnmount(() => {
               </span>
               <span
                 v-if="unreadCount(service.id)"
-                class="rounded-full bg-sea px-1.5 py-0.5 text-[10px] font-bold text-navy-950"
+                class="rounded-full bg-sea px-1.5 py-0.5 text-[10px] font-semibold text-navy-950"
                 :title="t('{n} sin leer', { n: unreadCount(service.id) ?? '' })"
               >
                 {{ unreadCount(service.id) }}
@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
           <button
             v-if="!collapsed"
             data-service-menu
-            class="rounded-lg p-1 text-navy-300 opacity-0 transition hover:bg-navy-600 hover:text-white group-hover:opacity-100 focus:opacity-100"
+            class="rounded-lg p-1 text-navy-300 opacity-0 transition-opacity hover:bg-navy-600 hover:text-white group-hover:opacity-100 focus:opacity-100"
             :class="{ 'opacity-100': menuFor === service.id }"
             :aria-label="t('Opciones de {name}', { name: service.name })"
             @click="toggleMenu(service.id, $event)"
@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
         <div
           v-if="menuFor === service.id"
           data-service-menu
-          class="z-20 w-60 overflow-hidden rounded-xl bg-surface surface py-1 text-sm text-ink shadow-xl ring-1 ring-navy-900/10"
+          class="z-20 w-60 overflow-hidden rounded-xl bg-surface surface py-1 text-sm text-ink shadow-lg ring-1 ring-navy-900/10"
           :class="menuPosition ? 'fixed' : 'absolute right-1 top-11'"
           :style="menuPosition ? { left: `${menuPosition.left}px`, top: `${menuPosition.top}px` } : undefined"
           role="menu"
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
 
     <div :class="collapsed ? 'p-2' : 'p-3'">
       <button
-        class="flex w-full items-center justify-center gap-2 rounded-[10px] py-2.5 text-sm font-semibold text-navy-200 ring-[1.5px] ring-navy-600 ring-inset hover:text-white hover:ring-sea"
+        class="flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold text-navy-200 ring-1 ring-navy-600 ring-inset hover:text-white hover:ring-sea"
         :title="collapsed ? t('Añadir servicio') : undefined"
         :aria-label="collapsed ? t('Añadir servicio') : undefined"
         @click="emit('add')"

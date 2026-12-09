@@ -228,7 +228,7 @@ async function submit() {
       />
       <div class="max-h-[55vh] space-y-4 overflow-y-auto pr-1">
         <section v-for="group in groups" :key="group.category">
-          <h3 class="mb-2 text-xs font-semibold uppercase tracking-wider text-mist-400">{{ t(group.category) }}</h3>
+          <h3 class="mb-2 text-xs font-semibold text-mist-400">{{ t(group.category) }}</h3>
           <div class="grid grid-cols-3 gap-2">
             <button
               v-for="item in group.entries"
@@ -445,7 +445,7 @@ async function submit() {
       <!-- Stays in view while a long form scrolls. -->
       <div class="sticky -bottom-6 -mx-6 -mb-6 flex justify-end gap-2 bg-surface px-6 pb-6 pt-3">
         <button type="button" class="rounded-xl px-4 py-2 text-sm text-navy-700 hover:bg-mist-100" @click="emit('close')">{{ t("Cancelar") }}</button>
-        <button type="submit" class="primary rounded-[10px] bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper disabled:opacity-60" :disabled="busy">
+        <button type="submit" class="primary rounded-lg bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper disabled:opacity-60" :disabled="busy">
           {{ editing ? t("Guardar cambios") : t("Añadir y abrir") }}
         </button>
       </div>

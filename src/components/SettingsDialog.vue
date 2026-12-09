@@ -196,7 +196,7 @@ onMounted(refreshMemory);
           <label
             v-for="option in THEMES"
             :key="option.value"
-            class="flex cursor-pointer items-center justify-center rounded-xl px-3 py-2 text-sm ring-1 transition"
+            class="flex cursor-pointer items-center justify-center rounded-xl px-3 py-2 text-sm ring-1 transition-colors"
             :class="theme === option.value ? 'bg-sea-foam font-medium text-navy-900 ring-sea' : 'text-navy-700 ring-mist-200 hover:bg-mist-100'"
           >
             <input v-model="theme" type="radio" name="theme" :value="option.value" class="sr-only" />
@@ -397,7 +397,7 @@ onMounted(refreshMemory);
       <!-- Stays in view while a long form scrolls. -->
       <div class="sticky -bottom-6 -mx-6 -mb-6 flex justify-end gap-2 bg-surface px-6 pb-6 pt-3">
         <button type="button" class="rounded-xl px-4 py-2 text-sm text-navy-700 hover:bg-mist-100" @click="emit('close')">{{ t("Cancelar") }}</button>
-        <button type="submit" class="primary rounded-[10px] bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper disabled:opacity-60" :disabled="busy">
+        <button type="submit" class="primary rounded-lg bg-sea-deep px-4 py-2 text-sm font-semibold text-white hover:bg-sea-deeper disabled:opacity-60" :disabled="busy">
           {{ t("Guardar") }}
         </button>
       </div>

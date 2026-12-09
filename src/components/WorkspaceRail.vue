@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav class="flex w-[72px] shrink-0 flex-col items-center gap-3 bg-navy-900 py-3.5" :aria-label="t('Espacios de trabajo')">
+  <nav class="flex w-[72px] shrink-0 flex-col items-center gap-3 bg-navy-900 py-3" :aria-label="t('Espacios de trabajo')">
     <div class="mb-1 flex size-11 items-center justify-center" title="Portelo">
       <BrandMark :size="36" on-dark />
     </div>
@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
       <WorkspaceTile
         :name="ws.name"
         :logo="store.state.workspaceLogos[ws.id]"
-        class="transition"
+        class="transition-[background-color,color,box-shadow,transform]"
         :class="[
           ws.id === store.selectedWorkspaceId.value
             ? 'bg-sea text-navy-950 ring-2 ring-sea ring-offset-2 ring-offset-navy-900'
@@ -128,14 +128,14 @@ onBeforeUnmount(() => {
       />
       <span
         v-if="store.unreadOfWorkspace(ws.id) > 0"
-        class="absolute -right-1.5 -top-1.5 min-w-[18px] rounded-full bg-clay px-1 text-center text-[10px] font-bold leading-[18px] text-white ring-2 ring-navy-900"
+        class="absolute -right-1.5 -top-1.5 min-w-[18px] rounded-full bg-sea px-1 text-center text-[10px] font-semibold leading-[18px] text-navy-950 ring-2 ring-navy-900"
         :title="t('{n} sin leer', { n: store.unreadOfWorkspace(ws.id) })"
       >
         {{ badgeText(store.unreadOfWorkspace(ws.id)) }}
       </span>
     </button>
     <button
-      class="flex size-11 items-center justify-center rounded-xl text-navy-300 ring-[1.5px] ring-navy-600 ring-inset hover:text-sea hover:ring-sea"
+      class="flex size-11 items-center justify-center rounded-xl text-navy-300 ring-1 ring-navy-600 ring-inset hover:text-sea hover:ring-sea"
       :title="t('Nuevo espacio de trabajo')"
       :aria-label="t('Nuevo espacio de trabajo')"
       @click="emit('create')"
@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
       <AppIcon name="plus" />
     </button>
     <button
-      class="mt-auto flex size-11 items-center justify-center rounded-xl transition"
+      class="mt-auto flex size-11 items-center justify-center rounded-xl transition-colors"
       :class="store.state.config?.doNotDisturb ? 'bg-clay/90 text-white hover:bg-clay' : 'text-navy-300 hover:bg-navy-700 hover:text-white'"
       :title="store.state.config?.doNotDisturb ? t('No molestar: activado. Las notificaciones están silenciadas.') : t('No molestar: desactivado')"
       :aria-label="t('No molestar')"
@@ -153,7 +153,7 @@ onBeforeUnmount(() => {
       <AppIcon :name="store.state.config?.doNotDisturb ? 'bellOff' : 'bell'" />
     </button>
     <button
-      class="flex size-11 items-center justify-center rounded-xl text-navy-300 transition hover:bg-navy-700 hover:text-white"
+      class="flex size-11 items-center justify-center rounded-xl text-navy-300 transition-colors hover:bg-navy-700 hover:text-white"
       :title="t('Ajustes')"
       :aria-label="t('Ajustes')"
       @click="emit('settings')"
@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
     <div
       v-if="menu"
       data-workspace-menu
-      class="fixed z-30 w-52 overflow-hidden rounded-xl bg-surface surface py-1 text-sm text-ink shadow-xl ring-1 ring-navy-900/10"
+      class="fixed z-30 w-52 overflow-hidden rounded-xl bg-surface surface py-1 text-sm text-ink shadow-lg ring-1 ring-navy-900/10"
       :style="{ left: `${menu.left}px`, top: `${menu.top}px` }"
       role="menu"
     >
